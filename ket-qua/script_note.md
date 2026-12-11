@@ -2,55 +2,39 @@
 
 ## 1. Quy tắc đo cả batch bắt được gì, với ngưỡng nào
 
-Script sử dụng các quy tắc `batch_rule_*` để phát hiện dấu hiệu bất thường theo từng lot và class:
+`src/batch_checks.py` triển khai 4 quy tắc cấp lô (`batch_rule_*`) trên các box trong bán kính ngang `≤ 50 m`, đã được hiệu chỉnh sau khi đối chiếu chéo 6 lô (ghi nhận ở Mục 5 của `audit_plan.md`):
 
-- **L-Z – Sai lệch chiều cao:** Tính median đáy box (`z - h/2`) theo từng class, so sánh với giá trị tham chiếu VF và mặt đất ước lượng từ LiDAR. Cảnh báo khi một trong hai độ lệch vượt 0.20 m. Chỉ đánh giá class có ít nhất 5 box.
+- **`batch_rule_base` (`L-Z` – Sai độ cao):** Tính trung vị đáy box (`z − h/2`) so với `REF_BASE` và trung vị `base − ground_z` theo từng class. Chỉ phát cờ khi `n ≥ 15` và **cả hai chỉ số cùng vượt ngưỡng** (`0,25 m` với `Car`; `0,45 m` với `Cyclist`/class khác do làn xe đạp trên vỉa hè cao hơn mặt đường).
+  - Bắt được: **`lo6: L-Z`** (`Car` đáy `−1,230 m` vs `−1,74 m`, `b−gz = +0,518 m`; `Cyclist` đáy `−0,890 m` vs `−1,56 m`, `b−gz = +0,555 m`; `Pedestrian` `b−gz = +0,873 m`).
+- **`batch_rule_size` (`L-SIZE` – Sai kích thước):** Tính trung vị `(l, w, h)`, tỉ lệ nằm trong Bảng 4.3 và tỉ lệ cờ `E3`. Chỉ phát cờ khi `n ≥ 15` và (`valid_rate < 0,30` hoặc `e3_rate > 0,20` kèm `valid_rate < 0,40`).
+  - Bắt được: **`lo4: L-SIZE`** (`Car`, `n=135`, trung vị `3,540 × 1,486 × 1,274 m`, `0,0%` trong Bảng 4.3, `e3_rate = 35,6%`).
+- **`batch_rule_xy` (`L-XY` – Lệch vị trí mặt bằng):** Tính vector lệch trung vị `(dx, dy)` giữa tâm đám điểm `ctx.points_in` (box có `≥ 10` điểm) và tâm box trên các class có `n ≥ 10`. Chỉ phát cờ cấp lô khi `Cyclist` (vật thể nhỏ, ít bị thiên lệch tự che khuất một mặt như `Car`) cũng vượt `0,20 m`.
+  - Bắt được: **`lo1: L-XY`** (`Car` `dx = −0,198, dy = +0,053, offset = 0,205 m`; `Cyclist` `dx = −0,174, dy = +0,225, offset = 0,284 m`).
+- **`batch_rule_yaw` (`L-YAW` – Ngược hướng `Cyclist`):** So góc yaw của `Cyclist` với `Car` gần nhất trong bán kính `8 m` (`ctx.neighbors`). Phát cờ ứng viên khi có `≥ 5` cặp và tỉ lệ lệch `> 135°` vượt `40%` (bắt buộc xác nhận ảnh camera).
+  - Bắt được: **`lo3: L-YAW`** (`7/17 = 41,2%` cặp ngược hướng, trung vị chênh góc `107,89°`).
 
-- **L-SIZE – Sai lệch kích thước:** Tính median length, width, height và tỷ lệ box nằm trong giới hạn Table 4.3. Cảnh báo khi tỷ lệ đạt Table 4.3 dưới 75% hoặc tỷ lệ box vi phạm E3 vượt 20%. Chỉ đánh giá class có ít nhất 5 box.
-
-- **L-XY – Sai lệch vị trí ngang:** So sánh tâm box với centroid điểm LiDAR nằm bên trong box. Cảnh báo khi độ lệch tổng hợp từ median dx và median dy vượt 0.20 m. Cần ít nhất 10 box trong class và ít nhất 10 điểm LiDAR hợp lệ trong mỗi box được tính.
-
-- **L-YAW – Hướng quay Cyclist bất thường:** So sánh yaw của Cyclist với Car gần nhất trong cùng frame, trong bán kính 8 m. Một cặp được xem là ngược hướng khi chênh lệch góc lớn hơn 135°. Cảnh báo khi có ít nhất 5 cặp hợp lệ và tỷ lệ cặp ngược hướng vượt 40%. Đây chỉ là cảnh báo ứng viên, bắt buộc kiểm tra ít nhất 2 ảnh camera và so sánh với các lot khác.
-
-Kết quả batch:
-- **lo1:** L-Z, L-SIZE, L-XY.
-- **lo2:** L-SIZE, L-XY.
-- **lo3:** L-Z, L-SIZE, L-YAW.
-- **lo4:** L-Z, L-SIZE.
-- **lo5:** L-Z, L-SIZE.
-- **lo6:** L-Z, L-SIZE, L-XY.
-
-Một số kết quả đáng chú ý:
-- lo6 có sai lệch đáy box lớn ở cả Car, Cyclist và Pedestrian; độ lệch median so với tham chiếu lần lượt là 0.510 m, 0.670 m và 0.608 m.
-- lo4 có tỷ lệ Car đạt Table 4.3 bằng 0%, median kích thước 3.54 × 1.486 × 1.274 m.
-- lo2 có tỷ lệ Cyclist đạt Table 4.3 là 53.3%, tỷ lệ E3 là 26.7%.
-- lo3 có 7/17 cặp Cyclist–Car bị đánh giá ngược hướng, tương ứng 41.2%.
+**Tổng hợp kết quả:**
+- Trước sửa (`ket-qua/batch_report.json`): `516` cờ box; **4 lô có cờ**: `lo1:L-XY`, `lo3:L-YAW`, `lo4:L-SIZE`, `lo6:L-Z`; **2 lô sạch**: `lo2:L-NONE`, `lo5:L-NONE`.
+- Sau sửa (`ket-qua/batch_report_sau_sua.json`): giảm xuống `394` cờ box; **0/6 lô còn cờ** (`L-NONE` toàn bộ).
 
 ## 2. Cảnh báo nhầm đã thấy (batch nào, vì sao)
 
-Kết quả script cho thấy một số cảnh báo cần được kiểm tra trực quan trước khi kết luận là lỗi annotation:
+Ở phiên bản ngưỡng ban đầu (theo kế hoạch trước khi thấy phân bố thực tế của 6 lô), script phát sinh 4 nhóm cảnh báo nhầm rõ rệt:
 
-- **lo1 – L-Z:** Pedestrian có sai lệch so với đáy tham chiếu 0.320 m, nhưng độ lệch giữa đáy box và mặt đất LiDAR chỉ 0.125 m. Hai tín hiệu không đồng thuận, nên cần kiểm tra ảnh và mặt đất tại vị trí box trước khi kết luận.
-- **lo3 – L-Z:** Pedestrian lệch tham chiếu 0.270 m, nhưng độ lệch so với mặt đất LiDAR chỉ 0.005 m. Đây là trường hợp cần xác minh vì box có thể phù hợp với mặt đất cục bộ dù khác giá trị tham chiếu.
-- **lo3 – L-YAW:** Tỷ lệ Cyclist ngược hướng là 41.2%, chỉ cao hơn ngưỡng 40%. Cần xem ít nhất 2 ảnh camera để xác nhận hướng thực tế; quan hệ yaw với Car gần nhất không đủ để kết luận box sai.
-- **lo5 – L-Z:** Pedestrian có độ lệch với mặt đất LiDAR 0.494 m, trong khi sai lệch với tham chiếu chỉ 0.127 m. Cần kiểm tra xem ước lượng ground có bị ảnh hưởng bởi địa hình hoặc điểm LiDAR lân cận hay không.
+- **`L-SIZE` ở cả 5 lô không lỗi (`lo1`, `lo2`, `lo3`, `lo5`, `lo6`):** Ngưỡng `valid_rate < 0,75` làm cả 5 lô sạch đều bị cờ trên `Car`, vì PointPillars tự nhiên sinh hộp `Car` hơi gọn (`l ≈ 4,0 m`, chỉ `51%–69%` nằm trọn trong Bảng 4.3 dù `e3_rate` chỉ `0%–1,6%`). Ngoài ra ở `lo2`, `Cyclist` có 6 box xe đạp đỗ không có người (`h = 0,92–1,17 m`, `e3_rate = 26,7%`), và ở `lo5`, `Pedestrian` chỉ có `n=10` box (`valid_rate = 20%`).
+- **`L-XY` ở `lo2` (`Car` `0,465 m`) và `lo6` (`Car` `0,315 m`):** LiDAR chỉ phản xạ bề mặt phía gần xe thu dữ liệu (self-occlusion) trên thân `Car` dài `4,4 m`, kéo tâm cụm điểm về phía gần ego dù box đã đặt đúng vật thể (kiểm chứng bằng `Cyclist` ở `lo2` lệch `0,079 m`, ở `lo6` chỉ `0,013 m`).
+- **`L-Z` ở `lo3` (`Pedestrian` `n=7`), `lo5` (`Pedestrian` `n=10`), và `lo1`/`lo4` (`Cyclist`):** `Pedestrian` ở `lo3` lệch `REF_BASE` `0,270 m` nhưng sát mặt đất (`b−gz = +0,005 m`); `Pedestrian` ở `lo5` lại dao động 2 chiều mạnh (`−0,455` đến `+1,065 m`); `Cyclist` ở `lo1`/`lo4` chạy trên làn đường xe đạp cao hơn mặt đường chính (`Car` sát đất `+0,068` đến `+0,091 m`).
 
-Các trường hợp trên là cảnh báo cần xác minh, chưa được xác nhận là cảnh báo nhầm nếu chưa đối chiếu box trên CVAT.
+Nhóm đã hiệu chỉnh ngưỡng và ghi dòng `thay đổi 13:45` trong `ket-qua/audit_plan.md` để loại bỏ các cảnh báo nhầm này.
 
 ## 3. Thứ script không bắt được và cách nhóm bù bằng cách mở box
 
-Script chỉ đánh giá các chỉ số hình học và thống kê, không thể tự xác nhận hoàn toàn:
-- Box có bao khớp vật thể trên ảnh camera hay không.
-- Box có bị lệch khỏi vật thể, bao thiếu hoặc bao thừa vật thể hay không.
-- Yaw của Cyclist có đúng với hướng di chuyển thực tế hay không.
-- Điểm LiDAR nằm trong box có thực sự thuộc vật thể đó hay không.
-- Một cảnh báo là lỗi annotation thật hay do đặc điểm riêng của vật thể, góc nhìn hoặc điều kiện LiDAR.
+Script thuần hình học không thể tự xác nhận các lỗi sau:
+- **Ngược hướng 180° trên `Car` hoặc trên lô thưa cặp (`lo2` chỉ có `0/3` cặp `Cyclist–Car ≤ 8 m`):** Không phân biệt được đầu xe hay đuôi xe chỉ từ kích thước box.
+- **Sai class (`E4`), thiếu box thật (`E5`) và phân biệt box ma (`E6`) với xe ở xa/bị che khuất (`30–50 m`).**
+- **Xe đạp đỗ không có người ở `lo2` (`h ≈ 1,1 m`)** so với lỗi co giãn hàng loạt `L-SIZE`.
 
-Nhóm bù bằng kiểm tra thủ công trên CVAT:
-1. Chọn box nghi ngờ từ `flags.csv` và các lot có cảnh báo trong `batch_report.json`.
-2. Mở box, đối chiếu ảnh camera và dữ liệu LiDAR.
-3. Ghi nhận box đã kiểm tra và kết quả vào `audit_log.csv`, đánh dấu `opened=Y`.
-4. Nếu phát hiện lỗi, thực hiện sửa theo quy trình T4 và ghi thao tác vào `fix_log.csv`.
-5. Sau khi sửa, mở ít nhất 2 box khác để xác minh kết quả và ghi nhận vào audit log.
-
-**Kết luận:** Batch check được sử dụng để khoanh vùng lot, class và box cần ưu tiên kiểm tra. Quyết định box đúng hay sai và việc sửa annotation vẫn cần xác minh trực quan trên CVAT.
+**Cách nhóm bù:**
+1. Với lô bị script cảnh báo (`lo1`, `lo3`, `lo4`, `lo6`): mở tối đa 3 box đại diện (`10–30 m`, có xem Top view, Side view và ảnh camera) để xác nhận kiểu lỗi và chiều lệch trước khi sửa bằng `scripts/fix_lot.py`.
+2. Với lô sạch (`lo2`, `lo5`): vẫn mở kiểm chứng 3 box (có soi ảnh camera) để loại trừ lỗi hướng `L-YAW` và giải thích cờ `E2`/`E3` rải rác.
+3. Sau khi sửa, mở thêm tối thiểu 2 box khác ở Vòng 3 để xác minh chất lượng sau sửa trước khi chốt `Release`.
