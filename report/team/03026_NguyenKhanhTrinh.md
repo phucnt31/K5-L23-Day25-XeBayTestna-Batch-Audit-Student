@@ -23,7 +23,7 @@
 | Phần | Kết luận của tôi | Dấu hiệu tôi nhìn thấy | Cần xem thêm gì, làm gì tiếp |
 | --- | --- | --- | --- |
 | T1 · Frame đo mốc đối chiếu | | | |
-| Vòng 1 · lo6 | | | |
+| Vòng 1 · lo6 | Nghi `L-Z` cả lô: mọi class của lo6 bị nâng lên khỏi mặt đất khoảng 0,5 m, nhiều khả năng do một độ dịch `z` chung (đề xuất `fix_lot.py --dz` ≈ −0,5, đo lại sau khi mở box). `L-SIZE` Car (53% trong Bảng 4.3) không phải lỗi riêng lo6 vì lo1 57%, lo2 51%, lo3 61%. `L-XY` Car (0,315 m) cần đo lại sau khi sửa z. Chưa mở box nào: kết luận đang dựa trên số của script | Đáy box trừ mặt đất (`batch_report.json`): Car +0,518 m (n = 128), Cyclist +0,555 m (n = 59), Pedestrian +0,873 m (n = 5); các lô khác: Car 0,05–0,14 m, Cyclist 0,03–0,21 m. So với đáy tham chiếu: Car −1,23 / −1,74 m, Cyclist −0,89 / −1,56 m. 135 cờ E2 ở lo6, nhiều nhất trong 6 lô (các lô khác 15–90) | Mở tối đa 3 box (mỗi box 1 dòng `opened=Y`, pass = 1, P5), ở 3 frame khác nhau: Car s04f47:p1, Car s02f34:p7, Cyclist s01f43:p5. Xác nhận đáy box lơ lửng trên mặt đường trong point cloud và ảnh camera. Ghi số lệch z đo được để P2/P4 chọn `--dz` ở vòng 2. Kế hoạch dành 3 lượt cho lo6 ở vòng 1 |
 | Vòng 2 · lo5 | | | |
 | Vòng 3 · lo4 | | | |
 | Một cảnh báo của script mà tôi cho là nhầm | | | |
