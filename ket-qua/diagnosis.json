@@ -1,0 +1,83 @@
+{
+  "group": "XeBayTestna",
+  "lots": {
+    "lo1": {
+      "flag": true,
+      "type": "L-XY",
+      "scope": "ALL",
+      "fix": {
+        "dx": -0.35,
+        "dy": 0.35
+      },
+      "evidence": "batch_report.json: Car offset 0.205m (n=141), Cyclist offset 0.284m (n=69), 18 cờ E6 (cao nhất 6 lô); soi Top view 3/3 box lệch (+x,-y) ~0.35m; sau sửa dx=-0.35 dy=+0.35: Car offset 0.109m, Cyclist 0.024m, E6=5, xác minh 2 box điểm tăng gấp 2.5x",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 5,
+      "final_file": "lo1_fixed.json"
+    },
+    "lo2": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "Car 4.39x1.83x1.56m sát chuẩn VF, đáy -1.75m (b-gz=+0.079m), Truck/Pedestrian 100% Bảng 4.3, chỉ 1 cờ E6 và 15 cờ E2; soi 3 box (cam01/07): Cyclist đúng hướng, các Cyclist thấp là xe đạp đỗ không có người, chỉ có lỗi lẻ E1",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 3,
+      "final_file": ""
+    },
+    "lo3": {
+      "flag": true,
+      "type": "L-YAW",
+      "scope": "Cyclist",
+      "fix": {
+        "dyaw": 3.1416
+      },
+      "evidence": "batch_report.json: 7/17 (41.2%) cặp Cyclist-Car <=8m ngược hướng (>135°), trung vị 107.9°; soi ảnh camera cam08/cam06 xác nhận 3/3 Cyclist đi sang trái nhưng box chỉ sang phải ngược 180° (Car đúng hướng); sau xoay +3.1416 rad trên 38 Cyclist: ngược hướng giảm còn 3/17 (17.6%), xác minh 2 box khớp hướng",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 5,
+      "final_file": "lo3_fixed.json"
+    },
+    "lo4": {
+      "flag": true,
+      "type": "L-SIZE",
+      "scope": "Car",
+      "fix": {
+        "scale_l": 1.16,
+        "scale_w": 1.16,
+        "scale_h": 1.16,
+        "keep_base": true
+      },
+      "evidence": "batch_report.json: Car (n=135) trung vị 3.54x1.49x1.27m, 0% trong Bảng 4.3, 48 cờ E3 (35.6%) so với ~4.03x1.73x1.50m ở các lô khác; soi CVAT 3/3 box Car điểm LiDAR tràn khỏi 3 chiều; sau sửa scale 1.16 --keep-base: 4.11x1.72x1.48m, 53% Bảng 4.3, E3=1, xác minh 2 box điểm tăng 3-5x",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 5,
+      "final_file": "lo4_fixed.json"
+    },
+    "lo5": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "Car (n=123) 4.12x1.74x1.50m (69% Bảng 4.3, 0 E3), đáy -1.62m (b-gz=+0.143m); Cyclist (n=49) 94% Bảng 4.3, b-gz=+0.026m, ngược hướng 3/23 (13%, thấp nhất 6 lô); soi 3 box (cam01 + Side view) xác nhận không có lỗi cả lô, Pedestrian chỉ là lỗi lẻ trên vỉa hè",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 3,
+      "final_file": ""
+    },
+    "lo6": {
+      "flag": true,
+      "type": "L-Z",
+      "scope": "ALL",
+      "fix": {
+        "dz": -0.45
+      },
+      "evidence": "batch_report.json: Car đáy -1.23m vs -1.74m (b-gz=+0.518m), Cyclist đáy -0.89m vs -1.56m (b-gz=+0.555m), 135 cờ E2; soi Side view 3/3 box bay lơ lửng; sau sửa dz=-0.45 cho 192 box: Car -1.68m (b-gz=+0.068m), Cyclist b-gz=+0.105m, E2 giảm 135->73, xác minh 2 box sát đất",
+      "verdict": "Release",
+      "root_cause": "cảm biến",
+      "opened": 5,
+      "final_file": "lo6_fixed.json"
+    }
+  }
+}
