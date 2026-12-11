@@ -1,1 +1,4 @@
 lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
+lo4,s04f07,p6,Car,1,P3,Y,E3,chinh,lot,N,pp_id 156; mở CVAT: điểm LiDAR tràn ra ngoài box; box 4.06x1.58x1.29 nhỏ hơn đám điểm (dài~4.46 rộng~1.63 cao~1.79); nghi L-SIZE Car
+lo4,s05f09,p5,Car,1,P3,Y,E3,chinh,lot,N,pp_id 419; mở CVAT: điểm LiDAR tràn ra ngoài box; box 4.00x1.52x1.24 nhỏ hơn đám điểm (dài~4.37 rộng~1.60 cao~1.72); nghi L-SIZE Car
+lo4,s04f27,p2,Car,1,P3,Y,E3,chinh,lot,N,pp_id 883; mở CVAT: điểm LiDAR tràn ra ngoài box; box 4.08x1.60x1.41 nhỏ hơn đám điểm (dài~4.10 rộng~1.61 cao~1.74); nghi L-SIZE Car

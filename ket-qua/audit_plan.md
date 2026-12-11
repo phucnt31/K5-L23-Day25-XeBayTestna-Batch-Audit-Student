@@ -56,3 +56,4 @@ T1 thực hiện trên frame Day 24 nên `T1 đã mở = 0` cho cả 6 lô. Ưu 
 ## 5. Thay đổi sau khóa (ghi giờ và lý do)
 
 - *(Giữ nguyên kế hoạch gốc ở trên; mọi điều chỉnh sau 15:00 ghi theo mẫu `thay đổi <hh:mm>: <gì> vì <lý do>`.)*
+- thay đổi 11:37: 3 lượt mở xác nhận của `lo4` (Car pp_id 156, 419, 883) do P3 dùng ngay ở Vòng 1 thay vì Vòng 2, vì script cho thấy Car `lo4` có trung vị 3,54 × 1,49 × 1,27 m và 0% box nằm trong Bảng 4.3 (5 lô còn lại ≈ 4,0 × 1,73 × 1,50 m). Ba lượt này trừ vào suất Vòng 2 của `lo4`; tổng của `lo4` vẫn là 6, người giữ `lo4` ở Vòng 2 không mở thêm để xác nhận mà chuyển thẳng sang sửa.

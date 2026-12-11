@@ -1,9 +1,7 @@
 # Báo cáo cá nhân · Day 25 · P3
 
-<!-- Đổi tên tệp thành <MSSV>_HoangHaiDang.md, đúng MSSV đã ghi trong TEAM.md. -->
-
 - **Họ và tên:** Hoàng Hải Đăng
-- **MSSV:** <MSSV>
+- **MSSV:** 03189
 - **Mã vai:** P3, phụ trách nhật ký (nhật ký mở box và sửa, ngân sách, báo cáo lỗi model, phiếu lỗi)
 - **Lô giữ trên máy:** lo4
 
@@ -28,10 +26,10 @@ Ngân sách cuối buổi: <số>/40 lượt (P3 mở <số> lượt).
 | Phần | Kết luận của tôi | Dấu hiệu tôi nhìn thấy | Cần xem thêm gì, làm gì tiếp |
 | --- | --- | --- | --- |
 | T1 · Frame đo mốc đối chiếu | | | |
-| Vòng 1 · lo4 | | | |
+| Vòng 1 · lo4 | `L-SIZE` trên Car, đã xác nhận 3/3 box mở trong CVAT (pp_id 156, 419, 883: điểm LiDAR tràn ra ngoài box). Box nhỏ cả 3 chiều, hệ số ≈ 0,87. Cyclist có thể `L-Z` | Car lo4 trung vị 3,54 × 1,49 × 1,27 m, 0% trong Bảng 4.3 (n = 135); các lô khác ≈ 4,0 × 1,73 × 1,50 m. 49 cờ E3 ở lo4 so với 2–10 ở lô khác. Đáy Cyclist −1,14 m (n = 30) so với tham chiếu −1,56 m, nhưng lo1 cũng −1,18 m | Mở tối đa 3 box Car để so kích thước với point cloud. Đối chiếu Cyclist với lo1 để biết là lỗi lô hay lỗi model. Báo P2: rule starter bỏ sót L-SIZE |
 | Vòng 2 · lo3 | | | |
 | Vòng 3 · lo1, lo2 | | | |
-| Một cảnh báo của script mà tôi cho là nhầm | | | |
+| Một cảnh báo của script mà tôi cho là nhầm | Cảnh báo `L-Z` của script starter ở lo3 nhiều khả năng là nhầm | Cờ bật chỉ vì Pedestrian lo3 (n = 7) có đáy −1,73 m so với tham chiếu −1,46 m, nhưng so với mặt đất quanh box thì đáy chỉ lệch +0,005 m. Car và Cyclist lo3 đáy sát đất (+0,05 / +0,07 m) | Đề nghị P2 đổi rule: so đáy box với `ctx.ground_z` thay vì mốc cố định, và bỏ qua class có < 10 box |
 | Một box tôi định giữ nguyên nhưng xem kỹ lại phải sửa | | | |
 
 Một quyết định tôi đã đổi sau khi mở box (đưa vào slide 4): <…>
