@@ -1,6 +1,11 @@
-# Phiếu cá nhân · Day 25
+# Phiếu cá nhân · Day 25 · P2
 
-## Phần việc P2 – Trịnh Vinh Khánh
+- **Họ và tên:** Trịnh Vinh Khánh
+- **MSSV:** 03220
+- **Mã vai:** P2 Phụ trách script: batch_checks.py, fix lot.py
+- **Lô giữ trên máy:** lo3
+
+## Phần việc
 
 | Chặng | Việc tôi làm | Tệp bằng chứng |
 |---|---|---|
@@ -9,6 +14,8 @@
 | T4 vòng 2 | Mở box và kiểm tra, xác nhận lỗi, thực hiện sửa cho **lo1 và lo2**; chỉ sửa sau khi đã kiểm tra box và xác định hướng sửa phù hợp. | `ket-qua/audit_log.csv` (pass=2), `ket-qua/fix_log.csv`, `ket-qua/lo1_fixed.json`, `ket-qua/lo2_fixed.json` |
 | T4 vòng 3 | Xác minh sau sửa **lo6**; mở ít nhất 2 box khác nhau để kiểm tra kết quả, ghi nhận audit và chạy QC sau sửa. | `ket-qua/audit_log.csv` (pass=3), `ket-qua/batch_report_sau_sua.json` |
 | Cả buổi | Phối hợp P1 thống nhất ngưỡng kiểm tra và kế hoạch audit; hoàn thiện script, ghi chú kết quả; chạy checkpoint script/audit, soát tệp đầu ra trước khi commit và push. | `src/batch_checks.py`, `ket-qua/script_note.md`, lịch sử commit |
+
+## Phiếu cá nhân
 
 | Phần | Kết luận của tôi | Dấu hiệu tôi nhìn thấy | Cần xem thêm gì, làm gì tiếp |
 | --- | --- | --- | --- |
