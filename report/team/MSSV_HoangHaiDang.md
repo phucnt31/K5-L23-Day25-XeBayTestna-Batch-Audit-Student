@@ -1,0 +1,53 @@
+# Báo cáo cá nhân · Day 25 · P3
+
+<!-- Đổi tên tệp thành <MSSV>_HoangHaiDang.md, đúng MSSV đã ghi trong TEAM.md. -->
+
+- **Họ và tên:** Hoàng Hải Đăng
+- **MSSV:** <MSSV>
+- **Mã vai:** P3, phụ trách nhật ký (nhật ký mở box và sửa, ngân sách, báo cáo lỗi model, phiếu lỗi)
+- **Lô giữ trên máy:** lo4
+
+## Phần việc
+
+| Chặng | Việc tôi làm | Tệp bằng chứng |
+|---|---|---|
+| T1 | Đo mốc trên frame Day 24 | `ket-qua/prelabel_report.md` |
+| T4 vòng 1 | Đọc báo cáo script cho **lo4** | `ket-qua/batch_report.json`, `ket-qua/audit_log.csv` (pass=1) |
+| T4 vòng 2 | Mở box và sửa **lo3** (ngồi máy P2) | `ket-qua/audit_log.csv` (pass=2), `ket-qua/fix_log.csv`, `ket-qua/lo3_fixed.json` |
+| T4 vòng 3 | Xác minh sau sửa **lo1, lo2** (máy chung P1) | `ket-qua/audit_log.csv` (pass=3), `ket-qua/batch_report_sau_sua.json` |
+| Cả buổi | Ghi nhật ký mở box của cả nhóm, giữ ngân sách 40 lượt | `ket-qua/audit_log.csv`, `python scripts/audit_report.py ket-qua/audit_log.csv` |
+| T5 | Báo cáo lỗi model và ≥ 3 phiếu lỗi | `ket-qua/model_defect_report.md`, `ket-qua/tickets/TK-*.md` |
+| Công cụ | Viết `src/p3_report.py`: bảng class × khoảng cách × lô, đối chiếu ngân sách với kế hoạch, nháp phiếu lỗi từ số liệu | `src/p3_report.py` |
+
+Ngân sách cuối buổi: <số>/40 lượt (P3 mở <số> lượt).
+
+## Phiếu cá nhân
+
+<!-- Điền trong lúc làm, TRƯỚC khi coach công bố đáp án ở T7. -->
+
+| Phần | Kết luận của tôi | Dấu hiệu tôi nhìn thấy | Cần xem thêm gì, làm gì tiếp |
+| --- | --- | --- | --- |
+| T1 · Frame đo mốc đối chiếu | | | |
+| Vòng 1 · lo4 | | | |
+| Vòng 2 · lo3 | | | |
+| Vòng 3 · lo1, lo2 | | | |
+| Một cảnh báo của script mà tôi cho là nhầm | | | |
+| Một box tôi định giữ nguyên nhưng xem kỹ lại phải sửa | | | |
+
+Một quyết định tôi đã đổi sau khi mở box (đưa vào slide 4): <…>
+
+Một điều tôi đổi hoặc vẫn còn phân vân sau khi tự đối chiếu: <…>
+
+## Exit ticket
+
+**1. Lỗi cả lô của lô khác lỗi một box thế nào? Nêu một mã `L-*` và một số đo đủ để người khác xác minh kết luận của bạn.**
+
+Lỗi một box (E1–E8) chỉ nằm ở vài box rời rạc, model nào cũng có, nên ghi vào phiếu lỗi và lô vẫn có thể Release. Lỗi cả lô là cùng một độ lệch lặp trên gần như mọi box của một class trong một lô, và lệch rõ so với các lô khác của cùng model. Vì vậy chỉ cần một phép biến đổi chung là sửa được cả lô. Ví dụ ở nhóm tôi: lô <lo?> bị `<L-?>`, <class> có trung vị <chỉ số, ví dụ độ cao đáy box z − h/2> = <số> m, trong khi các lô khác ≈ <số> m và giá trị tham chiếu là <số> m (<n> box, `batch_report.json`). Ai chạy lại `python src/batch_checks.py data --out ket-qua/batch_report.json` cũng ra cùng số này.
+
+**2. Sau một phép sửa, bằng chứng nào cho bạn giữ hay hoàn tác? Nêu một chỉ số trước và sau sửa, và cách xác minh trên box khác.**
+
+Tôi giữ phép sửa khi chỉ số của lô về gần các lô khác và gần mức tham chiếu, đồng thời không làm xấu đi class khác. Nếu chỉ số tệ hơn thì hoàn tác. Với <lo?>, `fix_log.csv` ghi <param>=<value>: <chỉ số> từ <trước> xuống <sau> (`batch_report_sau_sua.json`). Để xác minh, tôi mở lại <≥ 2> box **không** dùng để đo tham số (<frame:p?>, <frame:p?>), ghi `opened=Y` trong `audit_log.csv`, và thấy <kết quả, ví dụ đáy box sát mặt đất trong 0,1 m>.
+
+**3. Nếu lô sau sửa chỉ còn 7 box đủ điều kiện QC, nhóm chọn quyết định gì và ghi ở đâu?**
+
+Nhóm chọn **Hold** và giữ Hold đến lúc nộp. Lệnh rút mẫu lấy hết 7 box của lô đó và bù từ lô khác cho đủ 60. Nhóm xem hết, rồi ghi `qc_shortfall` cho lô này trong `ket-qua/diagnosis.json`, ví dụ `"qc_shortfall": "Còn 7 box trong bán kính 50 m sau sửa"`, kèm `root_cause` vì Hold bắt buộc có nguyên nhân gốc. Lý do và seed rút mẫu ghi trong `ket-qua/decision.md`.
