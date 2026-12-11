@@ -1,0 +1,61 @@
+lot,frame,box_id,class,lot_sha256,reviewer,code,level,note
+lo1,s01f29,p29,Car,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P1,OK,,pp_id=257; dist=48.3m; pts=75; b-gz=-0.09m; kích thước và vị trí đạt
+lo1,s01f29,p36,Cyclist,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P1,OK,,pp_id=879; dist=40.3m; pts=49; b-gz=+0.19m; kích thước và vị trí đạt
+lo1,s01f59,p3,Cyclist,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P1,OK,,pp_id=707; dist=18.5m; pts=220; b-gz=+0.43m sát địa hình/vỉa hè
+lo1,s01f59,p29,Car,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P1,OK,,pp_id=311; dist=28.9m; pts=29; kích thước và đám điểm đạt
+lo1,s01f59,p31,Car,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P1,E2,chinh,pp_id=615; dist=12.7m; pts=322; đáy lệch mặt đất +0.72m
+lo1,s03f21,p2,Pedestrian,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P1,OK,,pp_id=862; dist=36.0m; pts=24; b-gz=+0.05m; kích thước và vị trí đạt
+lo1,s03f21,p10,Car,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P1,OK,,pp_id=452; dist=34.8m; pts=29; b-gz=-0.32m sát địa hình/vỉa hè
+lo1,s03f21,p14,Car,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P1,OK,,pp_id=745; dist=43.5m; pts=118; b-gz=+0.10m; kích thước và vị trí đạt
+lo1,s03f21,p16,Car,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P1,OK,,pp_id=351; dist=49.6m; pts=33; kích thước và đám điểm đạt
+lo1,s04f15,p9,Car,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P1,E6,chinh,"pp_id=757; dist=24.1m; pts=0; chỉ 0 điểm LiDAR ở 24.1m, nghi box ma/lệch"
+lo1,s04f15,p21,Car,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P1,OK,,pp_id=635; dist=32.0m; pts=30; b-gz=+0.24m; kích thước và vị trí đạt
+lo1,s05f39,p40,Cyclist,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P1,OK,,pp_id=412; dist=17.7m; pts=136; b-gz=+0.53m sát địa hình/vỉa hè
+lo2,s01f05,p5,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E3,nhe,pp_id=5; dist=33.5m; pts=12; lwh=(2.19x0.76x1.17) ngoài biên 15% Bảng 4.3
+lo2,s01f44,p25,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E3,nhe,pp_id=25; dist=43.2m; pts=11; lwh=(1.20x0.69x1.50) ngoài biên 15% Bảng 4.3
+lo2,s01f44,p27,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,pp_id=27; dist=38.0m; pts=5; kích thước và đám điểm đạt
+lo2,s04f12,p15,Bus,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,pp_id=15; dist=43.4m; pts=339; b-gz=+0.12m; kích thước và vị trí đạt
+lo2,s05f28,p2,Truck,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,pp_id=2; dist=29.9m; pts=157; b-gz=+0.18m; kích thước và vị trí đạt
+lo2,s05f28,p3,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,pp_id=3; dist=21.5m; pts=59; b-gz=+0.05m; kích thước và vị trí đạt
+lo2,s05f28,p16,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,pp_id=16; dist=39.6m; pts=8; b-gz=+0.16m; kích thước và vị trí đạt
+lo2,s05f28,p19,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,pp_id=19; dist=25.5m; pts=77; b-gz=+0.06m; kích thước và vị trí đạt
+lo2,s05f28,p20,Pedestrian,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,pp_id=20; dist=23.9m; pts=31; b-gz=+0.28m; kích thước và vị trí đạt
+lo3,s01f33,p13,Cyclist,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,OK,,pp_id=195; dist=29.4m; pts=49; b-gz=-0.31m sát địa hình/vỉa hè
+lo3,s01f33,p16,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,OK,,pp_id=732; dist=28.5m; pts=96; b-gz=-0.02m; kích thước và vị trí đạt
+lo3,s01f33,p32,Pedestrian,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,OK,,pp_id=665; dist=47.1m; pts=17; b-gz=-0.22m; kích thước và vị trí đạt
+lo3,s03f45,p8,Cyclist,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,OK,,pp_id=401; dist=32.2m; pts=32; b-gz=+0.19m; kích thước và vị trí đạt
+lo3,s03f45,p12,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,OK,,pp_id=285; dist=43.6m; pts=23; kích thước và đám điểm đạt
+lo3,s05f12,p18,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,OK,,pp_id=399; dist=16.6m; pts=464; b-gz=+0.08m; kích thước và vị trí đạt
+lo3,s05f24,p16,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,OK,,pp_id=758; dist=43.5m; pts=34; b-gz=+0.14m; kích thước và vị trí đạt
+lo3,s05f24,p27,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,OK,,pp_id=434; dist=38.5m; pts=15; b-gz=-0.31m sát địa hình/vỉa hè
+lo3,s05f24,p28,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P2,OK,,pp_id=360; dist=34.7m; pts=12; b-gz=-0.32m sát địa hình/vỉa hè
+lo4,s02f06,p9,Cyclist,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P3,OK,,pp_id=719; dist=32.8m; pts=65; b-gz=+0.18m; kích thước và vị trí đạt
+lo4,s02f06,p20,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P3,OK,,pp_id=625; dist=14.5m; pts=362; b-gz=-0.40m sát địa hình/vỉa hè
+lo4,s02f06,p29,Cyclist,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P3,OK,,pp_id=782; dist=14.0m; pts=284; b-gz=+0.27m; kích thước và vị trí đạt
+lo4,s02f06,p32,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P3,OK,,pp_id=115; dist=34.5m; pts=74; b-gz=-0.18m; kích thước và vị trí đạt
+lo4,s02f27,p7,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P3,OK,,pp_id=739; dist=16.6m; pts=547; b-gz=+0.26m; kích thước và vị trí đạt
+lo4,s03f52,p39,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P3,OK,,pp_id=666; dist=25.9m; pts=86; b-gz=-0.27m; kích thước và vị trí đạt
+lo4,s04f07,p9,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P3,OK,,pp_id=579; dist=24.6m; pts=190; b-gz=+0.11m; kích thước và vị trí đạt
+lo4,s04f07,p13,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P3,OK,,pp_id=725; dist=24.2m; pts=236; b-gz=-0.13m; kích thước và vị trí đạt
+lo4,s04f27,p6,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P3,OK,,pp_id=745; dist=19.9m; pts=545; b-gz=+0.04m; kích thước và vị trí đạt
+lo4,s05f09,p11,Car,129e852481d43b9f36402c52491f627811bb9e975ae247a86928c4a62c95d698,P3,OK,,pp_id=377; dist=27.3m; pts=202; b-gz=+0.03m; kích thước và vị trí đạt
+lo5,s01f18,p28,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,OK,,pp_id=375; dist=47.5m; pts=56; b-gz=+0.16m; kích thước và vị trí đạt
+lo5,s01f40,p4,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,E2,nhe,pp_id=56; dist=48.6m; pts=13; đáy lệch ground_z -0.58m (cự ly 48.6m / địa hình)
+lo5,s01f40,p10,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,OK,,pp_id=851; dist=45.0m; pts=61; b-gz=+0.14m; kích thước và vị trí đạt
+lo5,s02f33,p1,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,OK,,pp_id=368; dist=17.6m; pts=186; b-gz=+0.28m; kích thước và vị trí đạt
+lo5,s02f33,p24,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,OK,,pp_id=181; dist=17.4m; pts=336; b-gz=-0.02m; kích thước và vị trí đạt
+lo5,s02f33,p27,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,OK,,pp_id=520; dist=21.9m; pts=34; b-gz=-0.39m sát địa hình/vỉa hè
+lo5,s04f13,p1,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,E2,nhe,pp_id=787; dist=32.2m; pts=74; đáy lệch ground_z +0.61m (cự ly 32.2m / địa hình)
+lo5,s04f13,p28,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,E6,chinh,"pp_id=948; dist=28.6m; pts=2; chỉ 2 điểm LiDAR ở 28.6m, nghi box ma/lệch"
+lo5,s04f58,p7,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,OK,,pp_id=996; dist=21.5m; pts=78; b-gz=+0.04m; kích thước và vị trí đạt
+lo5,s04f58,p12,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,E6,chinh,"pp_id=289; dist=21.1m; pts=1; chỉ 1 điểm LiDAR ở 21.1m, nghi box ma/lệch"
+lo5,s05f19,p16,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,E6,chinh,"pp_id=800; dist=23.9m; pts=1; chỉ 1 điểm LiDAR ở 23.9m, nghi box ma/lệch"
+lo5,s05f19,p24,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P4,OK,,pp_id=762; dist=46.1m; pts=12; kích thước và đám điểm đạt
+lo6,s01f56,p27,Cyclist,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P5,OK,,pp_id=164; dist=48.7m; pts=32; b-gz=-0.39m sát địa hình/vỉa hè
+lo6,s01f56,p33,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P5,OK,,pp_id=433; dist=17.9m; pts=45; b-gz=-0.11m; kích thước và vị trí đạt
+lo6,s02f34,p9,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P5,OK,,pp_id=9; dist=16.7m; pts=534; b-gz=+0.29m; kích thước và vị trí đạt
+lo6,s03f57,p23,Cyclist,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P5,OK,,pp_id=152; dist=12.1m; pts=502; b-gz=+0.40m sát địa hình/vỉa hè
+lo6,s03f57,p38,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P5,OK,,pp_id=554; dist=28.2m; pts=39; b-gz=+0.22m; kích thước và vị trí đạt
+lo6,s04f47,p3,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P5,OK,,pp_id=153; dist=9.6m; pts=1174; b-gz=+0.14m; kích thước và vị trí đạt
+lo6,s05f41,p3,Cyclist,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P5,E2,nhe,pp_id=476; dist=19.6m; pts=71; đáy lệch ground_z +1.08m (cự ly 19.6m / địa hình)
+lo6,s05f41,p6,Car,62f7498965b6214b55399720e0c0d9b1596086d74d7d91bcdf0866da86481980,P5,E2,nhe,pp_id=909; dist=21.4m; pts=370; đáy lệch ground_z +0.66m (cự ly 21.4m / địa hình)
