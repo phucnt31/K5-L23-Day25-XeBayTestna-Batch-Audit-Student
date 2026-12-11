@@ -1,1 +1,5 @@
 lot,scope,class,param,value,reason,n_boxes,before,after,rechecked
+lo1,lot,ALL,dx;dy,-0.35;0.35,Xác nhận L-XY toàn lô: dịch (-0.35 +0.35)m đưa tâm box khớp đám điểm LiDAR (điểm trong box Car +44% Cyclist +71% Ped +252%),220,Car_offset=0.205m Cyc_offset=0.284m E6=18,Car_offset=0.109m Cyc_offset=0.024m E6=5,s01f59:p10; s01f59:p32
+lo3,lot,Cyclist,dyaw,3.1416,Xác nhận L-YAW Cyclist trên cam08/cam06 (3/3 box ngược 180° so với hướng đi thực tế),38,reversed_pairs=7/17 (41.2%) med_deg=107.9°,reversed_pairs=3/17 (17.6%) med_deg=72.1°,s04f59:p14; s03f14:p17
+lo4,lot,Car,scale-l;scale-w;scale-h;keep-base,1.16;1.16;1.16;true,Xác nhận L-SIZE Car bị thu nhỏ ~0.86 lần giữ đáy cố định (3/3 box LiDAR tràn khỏi box 0% trong Bảng 4.3),135,med_lwh=3.54x1.49x1.27m in43=0% E3=48,med_lwh=4.11x1.72x1.48m in43=53% E3=1,s02f06:p12; s03f52:p13
+lo6,lot,ALL,dz,-0.45,Xác nhận L-Z toàn lô: cả Car Cyclist Pedestrian bay cao ~0.45-0.55m trên mặt đường (135 cờ E2),192,Car_base=-1.23m b-gz=+0.518m Cyc_b-gz=+0.555m E2=135,Car_base=-1.68m b-gz=+0.068m Cyc_b-gz=+0.105m E2=73,s01f56:p11; s03f57:p22
