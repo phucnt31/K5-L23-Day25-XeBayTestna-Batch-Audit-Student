@@ -108,23 +108,326 @@ def rule_points(box, ctx):
 
 # ---- Lot rules. Each returns {"flag", "type", "evidence"}. ----
 
+
 def batch_rule_base(lot, ctx):
-    """Example: median box base per class against REF_BASE. Threshold 0.25 m is a placeholder."""
-    evidence, flag = {}, False
-    for cls, ref in REF_BASE.items():
-        values = [base(b) for b in lot if b["label"] == cls]
-        if len(values) < 5:
+    """
+    L-Z: Detect systematic vertical displacement.
+
+    Compare:
+    1. Median box base (z - h/2) with VF reference.
+    2. Median box base with local LiDAR ground.
+    Minimum 5 boxes per class.
+    """
+    evidence = {}
+    flagged_classes = []
+
+    for cls, reference in REF_BASE.items():
+        group = [b for b in lot if b["label"] == cls]
+
+        if len(group) < 5:
             continue
-        median = round(statistics.median(values), 3)
-        evidence[f"median_base_{cls.lower()}"] = median
-        evidence[f"n_{cls.lower()}"] = len(values)
-        if abs(median - ref) > 0.25:
-            flag = True
-            evidence[f"ref_{cls.lower()}"] = ref
-    return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
+
+        bases = [base(b) for b in group]
+
+        # Difference between box bottom and local ground.
+        ground_offsets = []
+        for box in group:
+            ground = ctx.ground_z(box)
+
+            if ground is not None:
+                ground_offsets.append(base(box) - ground)
+
+        median_base = statistics.median(bases)
+        median_ground_offset = (
+            statistics.median(ground_offsets)
+            if ground_offsets else None
+        )
+
+        reference_error = abs(median_base - reference)
+        ground_error = (
+            abs(median_ground_offset)
+            if median_ground_offset is not None else None
+        )
+
+        # Both signals are evaluated independently.
+        reference_bad = reference_error > 0.20
+        ground_bad = (
+            ground_error is not None
+            and ground_error > 0.20
+        )
+
+        flagged = reference_bad or ground_bad
+
+        evidence[cls] = {
+            "n": len(group),
+            "median_base_m": round(median_base, 3),
+            "reference_base_m": reference,
+            "reference_error_m": round(reference_error, 3),
+            "median_base_minus_ground_m": (
+                round(median_ground_offset, 3)
+                if median_ground_offset is not None else None
+            ),
+            "ground_error_m": (
+                round(ground_error, 3)
+                if ground_error is not None else None
+            ),
+            "reference_bad": reference_bad,
+            "ground_bad": ground_bad,
+            "threshold_m": 0.20
+        }
+
+        if flagged:
+            flagged_classes.append(cls)
+
+    evidence["flagged_classes"] = flagged_classes
+
+    return {
+        "flag": bool(flagged_classes),
+        "type": "L-Z" if flagged_classes else "L-NONE",
+        "evidence": evidence
+    }
 
 
 # Add batch_rule_* for the other lot-level types you planned (L-YAW, L-SIZE, L-XY, ...).
+
+
+def batch_rule_size(lot, ctx):
+    """
+    L-SIZE: Detect systematic size errors.
+
+    Check:
+    1. Percentage of boxes inside Table 4.3.
+    2. Percentage of boxes flagged E3.
+    Minimum 5 boxes per class.
+    """
+    evidence = {}
+    flagged_classes = []
+
+    for cls, dimensions in SIZES.items():
+        group = [b for b in lot if b["label"] == cls]
+
+        if len(group) < 5:
+            continue
+
+        valid_count = 0
+        e3_count = 0
+
+        for box in group:
+            # Strict Table 4.3 range.
+            inside_table = all(
+                low <= box[key] <= high
+                for key, (low, high) in zip("lwh", dimensions)
+            )
+
+            if inside_table:
+                valid_count += 1
+
+            # Reuse the existing Day 24 E3 rule.
+            if "E3" in rule_size(box, ctx):
+                e3_count += 1
+
+        total = len(group)
+
+        valid_rate = valid_count / total
+        e3_rate = e3_count / total
+
+        median_lwh = {
+            key: round(
+                statistics.median(b[key] for b in group), 3
+            )
+            for key in "lwh"
+        }
+
+        size_bad = valid_rate < 0.75
+        e3_bad = e3_rate > 0.20
+
+        evidence[cls] = {
+            "n": total,
+            "median_lwh_m": median_lwh,
+            "table_4_3_valid_count": valid_count,
+            "table_4_3_valid_rate": round(valid_rate, 3),
+            "e3_count": e3_count,
+            "e3_rate": round(e3_rate, 3),
+            "valid_rate_threshold": 0.75,
+            "e3_rate_threshold": 0.20
+        }
+
+        if size_bad or e3_bad:
+            flagged_classes.append(cls)
+
+    evidence["flagged_classes"] = flagged_classes
+
+    return {
+        "flag": bool(flagged_classes),
+        "type": "L-SIZE" if flagged_classes else "L-NONE",
+        "evidence": evidence
+    }
+
+
+
+def batch_rule_xy(lot, ctx):
+    """
+    L-XY: Detect horizontal displacement between
+    box centre and LiDAR point-cloud centroid.
+
+    Minimum 10 boxes per class.
+    Each box must contain at least 10 LiDAR points.
+    """
+    evidence = {}
+    flagged_classes = []
+
+    for cls in ("Car", "Cyclist", "Truck"):
+        group = [b for b in lot if b["label"] == cls]
+
+        if len(group) < 10:
+            continue
+
+        dx_values = []
+        dy_values = []
+
+        for box in group:
+            points = ctx.points_in(box)
+
+            if len(points) < 10:
+                continue
+
+            # LiDAR point-cloud centroid.
+            lidar_x = float(np.mean(points[:, 0]))
+            lidar_y = float(np.mean(points[:, 1]))
+
+            # Offset from box centre.
+            dx_values.append(lidar_x - box["x"])
+            dy_values.append(lidar_y - box["y"])
+
+        valid_count = len(dx_values)
+
+        if valid_count < 10:
+            evidence[cls] = {
+                "n": len(group),
+                "valid_boxes": valid_count,
+                "status": "INSUFFICIENT_DATA"
+            }
+            continue
+
+        median_dx = statistics.median(dx_values)
+        median_dy = statistics.median(dy_values)
+
+        offset = math.hypot(median_dx, median_dy)
+
+        flagged = offset > 0.20
+
+        evidence[cls] = {
+            "n": len(group),
+            "valid_boxes": valid_count,
+            "median_dx_m": round(median_dx, 3),
+            "median_dy_m": round(median_dy, 3),
+            "median_offset_m": round(offset, 3),
+            "threshold_m": 0.20
+        }
+
+        if flagged:
+            flagged_classes.append(cls)
+
+    evidence["flagged_classes"] = flagged_classes
+
+    return {
+        "flag": bool(flagged_classes),
+        "type": "L-XY" if flagged_classes else "L-NONE",
+        "evidence": evidence
+    }
+
+
+
+def batch_rule_yaw(lot, ctx):
+    """
+    L-YAW: Detect Cyclist boxes facing opposite
+    to the nearest Car in the same frame.
+
+    Conditions:
+    - Nearest Car within 8 metres.
+    - Angular difference greater than 135 degrees.
+    - At least 5 valid Cyclist-Car pairs.
+    - Reversed rate greater than 40%.
+
+    This is a candidate flag. Camera confirmation is mandatory.
+    """
+    total_pairs = 0
+    reversed_pairs = 0
+
+    angle_differences = []
+
+    for box in lot:
+        if box["label"] != "Cyclist":
+            continue
+
+        # Find Cars in the same frame, within 8 metres.
+        cars = [
+            other for other in ctx.neighbors(box, 8.0)
+            if other["label"] == "Car"
+        ]
+
+        if not cars:
+            continue
+
+        # Select the nearest Car.
+        nearest_car = min(
+            cars,
+            key=lambda car: math.hypot(
+                car["x"] - box["x"],
+                car["y"] - box["y"]
+            )
+        )
+
+        # Smallest angular difference in [0, pi].
+        delta_yaw = abs(
+            (box["yaw"] - nearest_car["yaw"] + math.pi)
+            % (2 * math.pi) - math.pi
+        )
+
+        total_pairs += 1
+        angle_differences.append(math.degrees(delta_yaw))
+
+        if delta_yaw > math.radians(135):
+            reversed_pairs += 1
+
+    if total_pairs == 0:
+        return {
+            "flag": False,
+            "type": "L-NONE",
+            "evidence": {
+                "n_pairs": 0,
+                "status": "NO_VALID_CYCLIST_CAR_PAIRS"
+            }
+        }
+
+    reversed_rate = reversed_pairs / total_pairs
+
+    enough_samples = total_pairs >= 5
+    yaw_bad = reversed_rate > 0.40
+
+    # Candidate only: camera verification and comparison
+    # against the other five lots are still required.
+    candidate = enough_samples and yaw_bad
+
+    return {
+        "flag": candidate,
+        "type": "L-YAW" if candidate else "L-NONE",
+        "evidence": {
+            "n_pairs": total_pairs,
+            "reversed_pairs": reversed_pairs,
+            "reversed_rate": round(reversed_rate, 3),
+            "median_angle_difference_deg": round(
+                statistics.median(angle_differences), 2
+            ),
+            "distance_threshold_m": 8.0,
+            "angle_threshold_deg": 135,
+            "reversed_rate_threshold": 0.40,
+            "minimum_pairs": 5,
+            "camera_confirmation_required": True,
+            "minimum_camera_images": 2,
+            "peer_comparison_required": True
+        }
+    }
 
 
 def read_lot(path):
